@@ -58,8 +58,9 @@ export interface Project {
   stacks: string[];
   description: string;
   thumbnail?: string;
-  sourceCode: string;
-  liveLink: string;
+  // Omit both to render the card as a non-interactive showcase (no outbound links).
+  sourceCode?: string;
+  liveLink?: string;
 }
 
 export interface Social {
@@ -194,8 +195,6 @@ export const projects: Project[] = [
     description:
       'In-house customer management system: real-time quotations, job orders, invoices, warranties, LPOs, employee dashboard, and fiscal analysis.',
     thumbnail: nisrCmsThumb,
-    sourceCode: 'https://github.com/AkshAy-K125/CV-Repos/tree/main/Nisr%20CMS',
-    liveLink: 'https://nisr-cms.netlify.app/',
   },
   {
     key: 'healthAlertSys',

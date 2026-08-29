@@ -89,34 +89,42 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="relative z-10 flex flex-1 flex-col gap-4 p-6 md:p-7" style={{ transform: 'translateZ(40px)' }}>
         <div className="flex items-start justify-between gap-4">
           <h3 className="font-display text-2xl font-medium italic tracking-tight text-fg">
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-accent"
-            >
-              {project.title}
-            </a>
+            {project.liveLink ? (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-accent"
+              >
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
           </h3>
           <div className="flex items-center gap-1 text-muted">
-            <a
-              href={project.sourceCode}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} source code on GitHub`}
-              className="grid h-8 w-8 place-items-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent"
-            >
-              <Github size={14} />
-            </a>
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} live link`}
-              className="grid h-8 w-8 place-items-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent"
-            >
-              <ArrowUpRight size={14} />
-            </a>
+            {project.sourceCode && (
+              <a
+                href={project.sourceCode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code on GitHub`}
+                className="grid h-8 w-8 place-items-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent"
+              >
+                <Github size={14} />
+              </a>
+            )}
+            {project.liveLink && (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live link`}
+                className="grid h-8 w-8 place-items-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent"
+              >
+                <ArrowUpRight size={14} />
+              </a>
+            )}
           </div>
         </div>
         <p className="text-sm leading-relaxed text-muted md:text-base">{project.description}</p>
@@ -158,14 +166,8 @@ function CardImage({
     );
   }
 
-  return (
-    <a
-      href={project.liveLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="relative block aspect-[16/9] overflow-hidden bg-bg"
-      aria-label={`${project.title} — open live demo`}
-    >
+  const media = (
+    <>
       <motion.img
         src={project.thumbnail}
         alt={`${project.title} cover`}
@@ -174,6 +176,23 @@ function CardImage({
         loading="lazy"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/20 to-transparent" />
+    </>
+  );
+
+  // Without a live link there is nowhere to send the visitor — render the cover as plain media.
+  if (!project.liveLink) {
+    return <div className="relative block aspect-[16/9] overflow-hidden bg-bg">{media}</div>;
+  }
+
+  return (
+    <a
+      href={project.liveLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative block aspect-[16/9] overflow-hidden bg-bg"
+      aria-label={`${project.title} — open live demo`}
+    >
+      {media}
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
         <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-fg px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-bg">
           View <ArrowUpRight size={12} />
